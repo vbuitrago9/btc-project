@@ -1,0 +1,41 @@
+version: 2
+
+models:
+  - name: stg_btc
+    description: "Staging model for BTC data"
+    columns:
+      - name: BLOCK_HASH
+        data_type: string
+        data_tests:
+          - not_null
+      - name: BLOCK_NUMBER
+        data_type: integer
+        data_tests:
+          - not_null
+      - name: BLOCK_TIMESTAMP
+        data_type: timestamp
+        data_tests:
+          - not_null
+      - name: FEE
+        data_type: float
+      - name: FEE_PER_BYTE
+        data_type: float
+      - name: HASH_KEY
+        data_type: string
+        data_tests:
+          - not_null
+          - unique
+      - name: INPUT_VALUE
+        data_type: float
+      - name: IS_COINBASE
+        data_type: boolean
+        data_tests:
+          - not_null
+      - name: OUTPUTS
+        data_type: array
+        data_tests:
+          - not_null
+      - name: OUTPUT_VALUE
+        data_type: float
+        data_tests:
+          - not_null

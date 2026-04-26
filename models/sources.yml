@@ -1,0 +1,22 @@
+version: 2
+
+sources:
+    - name: btc #this is not the database name on snowflake, is just the dbt source name
+      database: "{{ var('btc_db') }}"
+      schema: "{{ var('btc_schema') }}"
+      tables:
+        - name: btc #this is not the table name on snowflake, is just the dbt model name
+          config: #dbt configurations. Execute dbt source freshness to test the data
+            loaded_at_field: BLOCK_TIMESTAMP #tells dbt when the table was last updated
+            freshness: #this is a dbt test to check if the data is fresh 
+              warn_after:
+                count: 1
+                period: hour
+              error_after:
+                count: 6
+                period: hour
+          identifier: btc
+          
+          
+            
+
